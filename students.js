@@ -1,7 +1,7 @@
 
 const express = require('express');
 const app = express();
-
+const port = 2000;
 
 
 app.use(express.json());
@@ -27,7 +27,9 @@ const students = [
         course: "Software Engineering"
     }
 ];
-
+app.get('/', (req, res) => {
+    res.send("Hello welcome to my Students homepage");
+});
 app.get('/students', (req, res) => {
     res.json(students);
 });
@@ -101,6 +103,6 @@ app.delete('/students/:id', (req, res) => {
         message: "Student deleted successfully"
     });
 });
-app.listen(5000, () => {
-    console.log("Server running at 5000");
+app.listen(port, () => {
+    console.log(`your port is running at ${port}`);
 });
