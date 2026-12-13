@@ -1,30 +1,25 @@
 
 const express = require('express');
 const app = express();
-const port = 2000;
+const port = 2100;
 
+//middleware
+const middleware1 = (req, res, next) => {
+    console.log("Application Middleware Running");
+    next();
+};
 
+app.use(middleware1);
 app.use(express.json());
 
 //arday
 const students = [
     {
-        id: 1,
-        name: "Maxamed Saed",
-        age: 20,
-        course: "IT"
+        id: 1,name: "Maxamed Saed",age: 20,course: "IT"
+},
+    {id: 2,name: "Mohamed Saed Mohamed",age: 22,course: "Accounting"
     },
-    {
-        id: 2,
-        name: "Mohamed Saed Mohamed",
-        age: 22,
-        course: "Accounting"
-    },
-    {
-        id: 3,
-        name: "Huda",
-        age: 19,
-        course: "Software Engineering"
+    {id: 3,name: "Huda",age: 19,course: "Software Engineering"
     }
 ];
 app.get('/', (req, res) => {
